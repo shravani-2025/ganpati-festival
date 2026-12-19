@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Ganesh Chaturthi</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Hide Checkbox used for Navigation */
+    #page-switch {
+      display: none;
+    }
+
+    /* Container Box */
+    .container {
+      position: relative;
+      width: 380px;
+      height: 640px;
+    }
+
+    /* Base Styling for Pages */
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 25px 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      border: 4px solid #ffd700;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      /* Smooth Fade & Zoom Transition */
+      opacity: 0.50;
+    }
+
+    /* First Page Defaults */
+    .page-1 {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .ganpati-img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #ff4e50;
+      box-shadow: 0 8px 20px rgba(255, 78, 80, 0.4);
+    }
+
+    /* Text Formatting - Darker & Bolder */
+    .page-1 h1 {
+      color: #990000;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: #d32f2f;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .page-1 p {
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Badge Box for Page 1 */
+    .info-badge {
+      background: #fff0d6;
+      border: 1px solid #ffa726;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #b33c00;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Second Page Defaults */
+    .page-2 {
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .page-2 h2 {
+      color: #990000;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .wish-text {
+      color: #111111;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Info List Grid on Page 2 */
+    .info-box {
+      background: #fafafa;
+      border: 2px dashed #ff9800;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .info-box h3 {
+      color: #d32f2f;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .info-box ul {
+      list-style-type: none;
+      font-size: 0.8rem;
+      color: #222222;
+      font-weight: 600;
+    }
+
+    .info-box li {
+      margin-bottom: 5px;
+    }
+
+    .slogan {
+      background: #fff0d6;
+      border-radius: 10px;
+      border: 2px solid #ff9800;
+      padding: 8px;
+      width: 100%;
+    }
+
+    .slogan strong {
+      color: #b33c00;
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    /* Button Styling */
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: linear-gradient(45deg, #d32f2f, #ff9800);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 30px;
+      box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      box-shadow: 0 8px 20px rgba(211, 47, 47, 0.6);
+    }
+
+    .btn-secondary {
+      background: #111111;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Page Switch Transition Rules */
+    #page-switch:checked ~ .container .page-1 {
+      opacity: 0;
+      z-index: 1;
+    }
+
+    #page-switch:checked ~ .container .page-2 {
+      opacity: 1;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Checkbox for Page Toggle -->
+  <input type="checkbox" id="page-switch">
+
+  <div class="container">
+    
+    <!-- PAGE 1: Main Welcome Page -->
+    <div class="page page-1">
+      <img src="ganpati img.jpg" alt="Lord Ganesha" class="ganpati-img">
+      
+      <div>
+        <span class="subtitle">✨ The Festival of New Beginnings ✨</span>
+        <h1>Ganesh Chaturthi</h1>
+      </div>
+
+      <p>Welcome the Lord of wisdom, prosperity, and good fortune into your home!</p>
+
+      <label for="page-switch" class="btn">Celebrate & Explore Wishes ✨</label>
+    </div>
+
+    <!-- PAGE 2: Wishes & Expanded Details Page -->
+    <div class="page page-2">
+      <h2>🌺 Happy Ganesh Chaturthi 🌺</h2>
+      
+      <p class="wish-text">
+        May Lord Ganesha remove all your obstacles (*Vighnaharta*) and bring eternal happiness, health, and prosperity to your home!
+      </p>
+
+      <!-- Expanded Festival Details Section -->
+      <div class="info-box">
+        <h3>✨ Significance & Rituals:</h3>
+        <ul>
+          <li>🪔 <strong>Prana Pratishtha:</strong> Consecration ritual invoking Lord Ganesha's presence in the idol.</li>
+          <li>🍬 <strong>Ukadiche Modak:</strong> Offering steamed sweet dumplings, Bappa’s absolute favorite!</li>
+          <li>🥁 <strong>Aarti & Dhol Tasha:</strong> Traditional rhythmic drumming and devotional songs filled with joy.</li>
+          <li>🌱 <strong>Eco-Bappa:</strong> Celebrating with eco-friendly clay idols (*Shadu Mati*) to protect nature.</li>
+          <li>🌊 <strong>Visarjan:</strong> Immersion ceremony symbolizing the cycle of creation and rebirth.</li>
+        </ul>
+      </div>
+
+      <div class="slogan">
+        <strong>"Ganpati Bappa Morya, Mangal Murti Morya!"</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
